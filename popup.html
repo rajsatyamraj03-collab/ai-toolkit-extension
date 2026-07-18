@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AI Toolkit</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo">✦</span>
+        <span class="title">AI Toolkit</span>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="summarize">Summarize</button>
+      <button class="tab" data-tab="rewrite">Rewrite</button>
+      <button class="tab" data-tab="focus">Focus</button>
+    </nav>
+
+    <!-- SUMMARIZE TAB -->
+    <section id="tab-summarize" class="tab-panel active">
+      <p class="hint" id="pageHint">Detecting page…</p>
+      <div class="btn-row">
+        <button id="summarizeBtn" class="primary-btn">Summarize this page</button>
+      </div>
+      <div class="option-row">
+        <label for="summaryStyle">Style</label>
+        <select id="summaryStyle">
+          <option value="bullets">Bullet points</option>
+          <option value="tldr">One-line TL;DR</option>
+          <option value="detailed">Detailed summary</option>
+          <option value="keypoints">Key takeaways + timestamps</option>
+        </select>
+      </div>
+      <div id="summarizeStatus" class="status"></div>
+      <div id="summarizeResult" class="result-box" hidden></div>
+      <div class="btn-row" id="summarizeActions" hidden>
+        <button id="copySummary" class="ghost-btn">Copy</button>
+        <button id="notesFromSummary" class="ghost-btn">Save as note</button>
+      </div>
+    </section>
+
+    <!-- REWRITE TAB -->
+    <section id="tab-rewrite" class="tab-panel">
+      <p class="hint">Paste text or select it on the page first, then choose a tone.</p>
+      <textarea id="rewriteInput" placeholder="Paste your email or text here, or select text on the page and click 'Get selection'…"></textarea>
+      <div class="btn-row">
+        <button id="getSelectionBtn" class="ghost-btn">Get page selection</button>
+      </div>
+      <div class="option-row">
+        <label for="rewriteTone">Tone</label>
+        <select id="rewriteTone">
+          <option value="professional">Professional</option>
+          <option value="friendly">Friendly</option>
+          <option value="concise">Concise</option>
+          <option value="confident">Confident</option>
+          <option value="formal">Formal</option>
+          <option value="casual">Casual</option>
+          <option value="persuasive">Persuasive</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button id="rewriteBtn" class="primary-btn">Rewrite</button>
+      </div>
+      <div id="rewriteStatus" class="status"></div>
+      <div id="rewriteResult" class="result-box" hidden></div>
+      <div class="btn-row" id="rewriteActions" hidden>
+        <button id="copyRewrite" class="ghost-btn">Copy</button>
+        <button id="replaceSelection" class="ghost-btn">Replace on page</button>
+      </div>
+    </section>
+
+    <!-- FOCUS TAB -->
+    <section id="tab-focus" class="tab-panel">
+      <p class="hint">Block distracting sites and auto-hide clickbait headlines.</p>
+
+      <div class="toggle-row">
+        <span>Clickbait blur (news/social feeds)</span>
+        <label class="switch">
+          <input type="checkbox" id="clickbaitToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <span>Site blocker</span>
+        <label class="switch">
+          <input type="checkbox" id="blockerToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="blocklist-wrap">
+        <label class="small-label">Blocked sites (one per line)</label>
+        <textarea id="blocklistInput" placeholder="youtube.com&#10;twitter.com&#10;reddit.com"></textarea>
+        <button id="saveBlocklist" class="ghost-btn small">Save list</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span id="footerNote">Uses your own Gemini API key · stored locally</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
